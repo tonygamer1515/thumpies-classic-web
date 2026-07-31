@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#102c25">
+  <title>Thumpies 1.4 — Web Preservation Port</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/images/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="game" aria-label="Thumpies rhythm game"></canvas>
+  <section id="title" class="title-screen">
+    <img class="logo" src="assets/original/game/data/images/menus/thumpies_logo.png" alt="Thumpies">
+    <p>CLASSIC 1.4 · 2010 WEB PRESERVATION PORT</p>
+    <button id="adventureButton">ADVENTURE</button>
+    <div class="title-actions"><button id="jukeboxButton">JUKEBOX</button><button id="collectionButton">THUMPIES</button><button id="helpButton">HELP</button></div>
+    <small id="loadStatus">Loading all 17 original levels…</small>
+  </section>
+  <section id="levelSelect" class="overlay" hidden>
+    <div class="tree-panel">
+      <button class="back" data-back>‹</button><h2>CHOOSE A LEVEL</h2>
+      <div id="levelGrid" class="level-grid"></div>
+    </div>
+  </section>
+  <section id="panel" class="overlay" hidden><div class="dialog"><button class="close" data-close>×</button><h2 id="panelTitle"></h2><div id="panelBody"></div></div></section>
+  <section id="hud" hidden>
+    <button id="pauseButton" class="hud-button">Ⅱ</button>
+    <div class="score">SCORE <b id="score">0</b></div>
+    <div class="combo">COMBO <b id="combo">0</b></div>
+    <div class="phase">PHASE <b id="phase">1/1</b></div>
+    <div class="meter"><span id="meterBar"></span><b>THUMP-O-METER</b></div>
+    <div class="butterflies">🦋 <b id="butterflies">0</b></div>
+  </section>
+  <section id="results" class="overlay" hidden><div class="dialog result"><h2 id="resultTitle">LEVEL COMPLETE!</h2><div id="resultScore"></div><div><button id="retryButton">RETRY</button><button id="nextButton">NEXT</button><button id="levelsButton">LEVELS</button></div></div></section>
+  <div id="countdown"></div><div id="toast"></div>
+  <div id="rotate"><b>ROTATE YOUR DEVICE</b><span>Thumpies plays in landscape.</span></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
