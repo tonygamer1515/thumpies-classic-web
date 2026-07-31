@@ -7,11 +7,21 @@ const glcanvas=$('#glcanvas');
 let renderer, scene, camera, models = new Map(), currentModel = null;
 if (window.THREE) {
   renderer = new THREE.WebGLRenderer({canvas: glcanvas, alpha: true, antialias: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   scene = new THREE.Scene();
-  const light = new THREE.DirectionalLight(0xffffff, 1.2);
-  light.position.set(0, 1, 1);
-  scene.add(light);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  // Key light — warm directional from upper-left
+  const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.4);
+  keyLight.position.set(-0.5, 1.2, 1);
+  scene.add(keyLight);
+  // Fill light — cool, softer from the right
+  const fillLight = new THREE.DirectionalLight(0xc8d8ff, 0.45);
+  fillLight.position.set(1, 0.3, 0.6);
+  scene.add(fillLight);
+  // Rim light — subtle back-light for silhouette pop
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0.35);
+  rimLight.position.set(0, -0.5, -1);
+  scene.add(rimLight);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   camera = new THREE.OrthographicCamera(0, 1, 1, 0, -1000, 1000);
   camera.position.z = 100;
 }
@@ -45,18 +55,43 @@ function load3DModel(def) {
     const texturePath = def.texture;
     const loader = new THREE.OBJLoader();
     loader.load(objPath, obj => {
+      // Auto-center the model geometry
+      const box = new THREE.Box3().setFromObject(obj);
+      const center = box.getCenter(new THREE.Vector3());
+      obj.traverse(child => {
+        if (child.isMesh) child.geometry.translate(-center.x, -center.y, -center.z);
+      });
       const texLoader = new THREE.TextureLoader();
       texLoader.load(texturePath, tex => {
         tex.flipY = false;
         obj.traverse(child => {
           if (child.isMesh) {
-            child.material = new THREE.MeshLambertMaterial({map: tex});
+            child.material = new THREE.MeshPhongMaterial({
+              map: tex,
+              specular: 0x333333,
+              shininess: 18,
+              emissive: 0x000000,
+            });
             child.geometry.computeVertexNormals();
           }
         });
         models.set(def.id, obj);
         resolve();
-      }, undefined, () => resolve()); // if tex fails, resolve anyway
+      }, undefined, () => {
+        // Texture failed — still set up material without map
+        obj.traverse(child => {
+          if (child.isMesh) {
+            child.material = new THREE.MeshPhongMaterial({
+              color: 0x888888,
+              specular: 0x222222,
+              shininess: 12,
+            });
+            child.geometry.computeVertexNormals();
+          }
+        });
+        models.set(def.id, obj);
+        resolve();
+      });
     }, undefined, () => resolve()); // if obj fails, resolve anyway
   });
 }
@@ -105,18 +140,41 @@ if (window.THREE) {
   if (baseModel) {
     if (poolIndex >= modelPool.length) {
       const clone = baseModel.clone();
+      // Clone materials so electric glow can be set per-instance
+      clone.traverse(child => {
+        if (child.isMesh && child.material) {
+          child.material = child.material.clone();
+        }
+      });
       scene.add(clone);
       modelPool.push(clone);
     }
     const mesh = modelPool[poolIndex++];
     mesh.visible = true;
     mesh.position.set(x, y, 0);
-    // The obj from binary might need scaling to match 'r' pixel size.
-    // Let's assume the original obj radius is roughly 1.0
-    const squish = delta < 0 ? 1 - Math.sin(clamp(-delta/.35,0,1)*Math.PI)*0.4 : 1;
-    mesh.scale.set(r*3, r*3 * squish, r*3);
-    mesh.rotation.y = time * 2;
-    mesh.rotation.x = -delta * Math.PI;
+    const squish = delta < 0 ? 1 - Math.sin(clamp(-delta/.35,0,1)*Math.PI)*0.45 : 1;
+    // Gentle idle bob
+    const idleBob = Math.sin(time * 3.5 + event.hit * 5) * r * 0.08;
+    mesh.position.y = y + idleBob;
+    mesh.scale.set(r*3.2, r*3.2 * squish, r*3.2);
+    mesh.rotation.y = Math.sin(time * 1.8) * 0.35;
+    mesh.rotation.x = -delta * Math.PI * 0.8;
+    // Electric glow: set emissive cyan on materials
+    const emissiveColor = S.electric ? new THREE.Color(0x22ffee) : new THREE.Color(0x000000);
+    mesh.traverse(child => {
+      if (child.isMesh && child.material && child.material.emissive) {
+        child.material.emissive.lerp(emissiveColor, 0.15);
+      }
+    });
+    // Draw a 2D shadow blob beneath the 3D model
+    const shadowY = ty + r * 0.6;
+    ctx.save();
+    ctx.globalAlpha = 0.22 * (1 - idleBob / (r * 0.15 + 0.01));
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(tx, shadowY, r * 0.75, r * 0.22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
     drawThumpie(x,y,r,event.butterfly,S.electric,true);
     continue;
   }
