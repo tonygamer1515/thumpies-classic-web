@@ -1,0 +1,135 @@
+{
+  "0": {
+    "portrait": "assets/generated/thumpies/00-cat.png",
+    "geometries": 1,
+    "vertices": 874,
+    "triangles": 1454,
+    "nativeModel": "cat_detailed01.bin"
+  },
+  "1": {
+    "portrait": "assets/generated/thumpies/01-flippy.png",
+    "geometries": 1,
+    "vertices": 1208,
+    "triangles": 1966,
+    "nativeModel": "flippy01.bin"
+  },
+  "2": {
+    "portrait": "assets/generated/thumpies/02-furface.png",
+    "geometries": 1,
+    "vertices": 1155,
+    "triangles": 1552,
+    "nativeModel": "furface01.bin"
+  },
+  "3": {
+    "portrait": "assets/generated/thumpies/03-ghost.png",
+    "geometries": 1,
+    "vertices": 786,
+    "triangles": 1036,
+    "nativeModel": "ghost_detailed01.bin"
+  },
+  "4": {
+    "portrait": "assets/generated/thumpies/04-greenteeth.png",
+    "geometries": 1,
+    "vertices": 1311,
+    "triangles": 1908,
+    "nativeModel": "greenteeth01.bin"
+  },
+  "5": {
+    "portrait": "assets/generated/thumpies/05-nerdy.png",
+    "geometries": 1,
+    "vertices": 1028,
+    "triangles": 1456,
+    "nativeModel": "nerdy.bin"
+  },
+  "6": {
+    "portrait": "assets/generated/thumpies/06-noobie.png",
+    "geometries": 1,
+    "vertices": 1035,
+    "triangles": 1464,
+    "nativeModel": "noobie01.bin"
+  },
+  "7": {
+    "portrait": "assets/generated/thumpies/07-owl.png",
+    "geometries": 1,
+    "vertices": 821,
+    "triangles": 1238,
+    "nativeModel": "owl_detailed01.bin"
+  },
+  "8": {
+    "portrait": "assets/generated/thumpies/08-punk.png",
+    "geometries": 1,
+    "vertices": 1775,
+    "triangles": 2586,
+    "nativeModel": "punk.bin"
+  },
+  "9": {
+    "portrait": "assets/generated/thumpies/09-shark.png",
+    "geometries": 1,
+    "vertices": 961,
+    "triangles": 1547,
+    "nativeModel": "shark_detailed01.bin"
+  },
+  "10": {
+    "portrait": "assets/generated/thumpies/10-spike.png",
+    "geometries": 1,
+    "vertices": 888,
+    "triangles": 1348,
+    "nativeModel": "spike_detailed01.bin"
+  },
+  "11": {
+    "portrait": "assets/generated/thumpies/11-boar.png",
+    "geometries": 1,
+    "vertices": 1178,
+    "triangles": 1656,
+    "nativeModel": "boar_detailed01.bin"
+  },
+  "12": {
+    "portrait": "assets/generated/thumpies/12-rhootz.png",
+    "geometries": 1,
+    "vertices": 1473,
+    "triangles": 1994,
+    "nativeModel": "rhootz_detailed01.bin"
+  },
+  "13": {
+    "portrait": "assets/generated/thumpies/13-anyankafai.png",
+    "geometries": 1,
+    "vertices": 1160,
+    "triangles": 1583,
+    "nativeModel": "anyankafai_detailed01.bin"
+  },
+  "14": {
+    "portrait": "assets/generated/thumpies/14-baby.png",
+    "geometries": 1,
+    "vertices": 1094,
+    "triangles": 1512,
+    "nativeModel": "baby_detailed01.bin"
+  },
+  "15": {
+    "portrait": "assets/generated/thumpies/15-yuckles.png",
+    "geometries": 1,
+    "vertices": 1118,
+    "triangles": 1565,
+    "nativeModel": "yuckles_detailed01.bin"
+  },
+  "16": {
+    "portrait": "assets/generated/thumpies/16-chomph.png",
+    "geometries": 1,
+    "vertices": 1345,
+    "triangles": 1868,
+    "nativeModel": "chomph_detailed01.bin"
+  },
+  "17": {
+    "portrait": "assets/generated/thumpies/17-kerr.png",
+    "geometries": 1,
+    "vertices": 906,
+    "triangles": 1380,
+    "nativeModel": "kerr_detailed01.bin"
+  },
+  "18": {
+    "portrait": "assets/generated/thumpies/18-izit.png",
+    "geometries": 1,
+    "vertices": 1221,
+    "triangles": 1718,
+    "nativeModel": "izit_detailed01.bin"
+  }
+}

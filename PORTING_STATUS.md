@@ -1,31 +1,82 @@
 # Porting status
 
-## Completed source recovery
+## Exact source recovery
 
-- Exact 1.4 IPA found and checksummed.
-- Bundle/version/device metadata verified.
-- Both native architectures confirmed decrypted.
-- `levels.bin` decoded losslessly: 17 levels, 100 phases, difficulty records, title keys and title images.
-- All 17 `layout_*.bin` files decoded into background paths and target positions/types.
-- Every phase BIN indexed for dimensions, ball count and original WAV references.
-- `thumpies.bin` indexed into all 19 character/model records.
-- Original PNG and audio assets preserved selectively under `assets/original/`.
+- Verified classic 1.4 IPA, metadata, checksums and decrypted ARMv6/ARMv7 executable.
+- Preserved the complete original game-data image set, all 557 recovered audio files, particle definitions, text tables, app icons and custom BIN resources needed by the browser build.
+- Losslessly decoded `levels.bin`: 17 levels and 100 used phases.
+- Losslessly decoded all 17 used `layout_*.bin` files.
+- Decoded the native level-tree marker coordinates from `menu_tree.bin`.
+- Decoded all 19 `thumpieEntry` records and their exact blue/green/red butterfly requirements.
 
-## Playable systems
+## Native model translation
 
-- Title, Adventure level selection, Jukebox, Thumpie collection and help screens.
-- Original backgrounds and layouts.
-- Full-song decoding and deterministic onset extraction.
-- Bouncing timing targets, scoring windows, misses, meter, phase completion, combo and electric mode.
-- Level/phase progression, butterfly unlocks, star ratings and local persistence.
-- Pointer/touch input, pause/retry/next and service-worker caching.
+Reverse engineering of these executable readers is complete:
 
-## Next binary translation work
+- `rootGeometryData::read`
+- `GeometryData::read`
+- `GroupData::read`
 
-1. Complete exact `ballsData`, `ballData`, `ballPhraseData`, `ballPhraseID` and `ballKeyFrameData` decoding.
-2. Replace onset-derived events with every authored bounce position, phrase, note sample and gravity keyframe.
-3. Decode the 19 3D Thumpie model BINs and reproduce their geometry/animation instead of the current texture-sphere representation.
-4. Decode original butterflies, doors, cogs, menu animation and particle BINs.
-5. Restore exact difficulty modifiers, butterfly placements and unlock thresholds.
-6. Add the 1.4 Jukebox composition controls and compare the iPad XL multiplayer build.
-7. Run full regression across all 100 phases and all difficulty modes.
+The browser now reads each original model BIN directly:
+
+- Padded source texture path
+- Geometry flags
+- 24-byte vertices: XYZ, UV and packed colour
+- 12-byte triangle faces
+- Vertex groups
+
+All 19 original meshes and UV maps render in WebGL. Generated collection portraits are offline renders of those same native meshes—not replacement drawings or texture circles.
+
+## Authored rhythm translation
+
+Reverse engineering of these readers/call sites is complete:
+
+- `ballsData::read`
+- `ballData::read`
+- `ballPhraseID::read`
+- `ballPhraseData::read`
+- `BallDirector::getNextData`
+- `BallDirector::getNextPosition`
+- `BallDirector::getActiveSoundID`
+- `BallDirector::getSound`
+
+Recovered semantics:
+
+- `ballPhraseID` low 16 bits select the phrase-data array index.
+- Each keyframe is two signed 16-bit values: authored millisecond offset and slot ID.
+- The slot ID selects both the exact landing target and one of eight exact sound paths.
+- The phrase-data high 16 bits provide the phrase duration in milliseconds.
+
+Regression totals across all 100 phases:
+
+```json
+{
+  "authoredKeyframes": 3241,
+  "visibleLandingEvents": 1761,
+  "authoredSoundEvents": 2103,
+  "errors": []
+}
+```
+
+The previous full-song onset detector is no longer used for gameplay timing.
+
+## Playable restored presentation
+
+- Original title background, logo and looping `menu_music.mp3`.
+- Original app/install icons.
+- Original 1024×1024 Adventure tree with all native marker coordinates and art.
+- Original song-title images.
+- Original sky/background/highlight layers in a non-distorted 480×320 scene.
+- Original target sprites cut from `hud_elements.png` using decoded sprite rectangles.
+- Original 3D Thumpies, textures, note WAVs, effects and all 17 jukebox songs.
+- Original UI/butterfly/lock/pause icons cropped from native sprite atlases.
+- Exact coloured-butterfly character requirements.
+
+## Still being translated
+
+1. Match the native `Ball` gravity, velocity, rotation, squash and collision constants frame-for-frame. The target/time sequence is exact; the current arc between those keyframes is reconstructed.
+2. Translate the remaining AE menu/sprite animation BINs and transition curves.
+3. Reproduce exact butterfly placement/reward generation and all difficulty modifiers.
+4. Restore native door/cog animation, electric-ball geometry behaviour and every particle emitter definition.
+5. Compare classic 1.4 with Thumpies XL without replacing classic data.
+6. Run live browser playthrough automation through all 100 phases in addition to the passing static validator.

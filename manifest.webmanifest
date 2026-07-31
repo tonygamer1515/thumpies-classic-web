@@ -1,1 +1,17 @@
-{"name":"Thumpies 1.4 Web Preservation Port","short_name":"Thumpies","start_url":"./","display":"fullscreen","orientation":"landscape","background_color":"#081712","theme_color":"#102c25","icons":[{"src":"assets/images/app-icon.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Thumpies 1.4 Web Preservation Port",
+  "short_name": "Thumpies",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#030806",
+  "theme_color": "#102c25",
+  "icons": [
+    {"src":"assets/original/app-icons/Icon-Small.png","sizes":"29x29","type":"image/png"},
+    {"src":"assets/original/app-icons/Icon-Small-50.png","sizes":"50x50","type":"image/png"},
+    {"src":"assets/original/app-icons/Icon-Small@2x.png","sizes":"58x58","type":"image/png"},
+    {"src":"assets/original/app-icons/Icon-72.png","sizes":"72x72","type":"image/png"},
+    {"src":"assets/original/app-icons/Icon@2x.png","sizes":"114x114","type":"image/png"},
+    {"src":"assets/images/app-icon.png","sizes":"512x512","type":"image/png"}
+  ]
+}

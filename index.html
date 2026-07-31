@@ -7,12 +7,13 @@
   <title>Thumpies 1.4 — Web Preservation Port</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/images/app-icon.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="assets/original/app-icons/Icon@2x.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="app">
   <canvas id="game" aria-label="Thumpies rhythm game"></canvas>
-  <canvas id="glcanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  <canvas id="models" aria-hidden="true"></canvas>
   <section id="title" class="title-screen">
     <img class="logo" src="assets/original/game/data/images/menus/thumpies_logo.png" alt="Thumpies">
     <p>CLASSIC 1.4 · 2010 WEB PRESERVATION PORT</p>
@@ -22,25 +23,24 @@
   </section>
   <section id="levelSelect" class="overlay" hidden>
     <div class="tree-panel">
-      <button class="back" data-back>‹</button><h2>CHOOSE A LEVEL</h2>
-      <div id="levelGrid" class="level-grid"></div>
+      <button class="back" data-back aria-label="Back"><img src="assets/generated/ui/arrow.png" alt=""></button><h2>ADVENTURE TREE</h2>
+      <div id="levelScroller" class="level-scroller"><div id="levelGrid" class="level-map"></div></div>
     </div>
   </section>
   <section id="panel" class="overlay" hidden><div class="dialog"><button class="close" data-close>×</button><h2 id="panelTitle"></h2><div id="panelBody"></div></div></section>
   <section id="hud" hidden>
-    <button id="pauseButton" class="hud-button">Ⅱ</button>
+    <button id="pauseButton" class="hud-button" aria-label="Pause"><img src="assets/generated/ui/hud-pause.png" alt=""></button>
     <div class="score">SCORE <b id="score">0</b></div>
     <div class="combo">COMBO <b id="combo">0</b></div>
     <div class="phase">PHASE <b id="phase">1/1</b></div>
     <div class="meter"><span id="meterBar"></span><b>THUMP-O-METER</b></div>
-    <div class="butterflies">🦋 <b id="butterflies">0</b></div>
+    <div class="butterflies"><img src="assets/generated/ui/butterfly-blue.png" alt="Butterflies"> <b id="butterflies">0</b></div>
   </section>
   <section id="results" class="overlay" hidden><div class="dialog result"><h2 id="resultTitle">LEVEL COMPLETE!</h2><div id="resultScore"></div><div><button id="retryButton">RETRY</button><button id="nextButton">NEXT</button><button id="levelsButton">LEVELS</button></div></div></section>
   <div id="countdown"></div><div id="toast"></div>
   <div id="rotate"><b>ROTATE YOUR DEVICE</b><span>Thumpies plays in landscape.</span></div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="native-model-renderer.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
